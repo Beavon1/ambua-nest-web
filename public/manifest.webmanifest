@@ -1,0 +1,42 @@
+{
+  "name": "Ambua Nest Realty — Property & Rental Workspace",
+  "short_name": "Ambua Nest",
+  "description": "Manage plots, units, tenants, rent collection, requests and notices.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#062c1e",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tenant portal",
+      "url": "/tenant"
+    },
+    {
+      "name": "Record a payment",
+      "url": "/?view=payments"
+    }
+  ]
+}
