@@ -32,5 +32,18 @@ export function getDb(): NodePgDatabase {
   return globalForDb.__arenaNextJsDrizzleDb;
 }
 
-export const pool = globalForDb.__arenaNextJsPostgresqlPool;
-export const db = globalForDb.__arenaNextJsDrizzleDb;
+export const db: NodePgDatabase = new Proxy({} as NodePgDatabase, {
+  get(_target, prop, receiver) {
+    const instance = getDb();
+    const value = Reflect.get(instance, prop, receiver);
+    return typeof value === "function" ? value.bind(instance) : value;
+  },
+});
+
+export const pool: Pool = new Proxy({} as Pool, {
+  get(_target, prop, receiver) {
+    const instance = getPool();
+    const value = Reflect.get(instance, prop, receiver);
+    return typeof value === "function" ? value.bind(instance) : value;
+  },
+});
